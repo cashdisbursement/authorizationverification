@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zambia Cash Disbursement </title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: linear-gradient(to bottom, #f5f7fa, #e8f0f8);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #dde4ed;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0c2461 0%, #1e3799 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 15px;
+        }
+        
+        .input-with-prefix {
+            display: flex;
+            align-items: center;
+        }
+        
+        .prefix {
+            background-color: #f1f5f9;
+            padding: 14px 12px;
+            border: 2px solid #e1e5ee;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e5ee;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .phone-input {
+            border-radius: 0 8px 8px 0 !important;
+            flex: 1;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #1e3799;
+            box-shadow: 0 0 0 3px rgba(30, 55, 153, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(to right, #0c2461, #1e3799);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: linear-gradient(to right, #1e3799, #2c3eaa);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 55, 153, 0.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .whatsapp-btn:hover {
+            background: linear-gradient(to right, #1DA851, #0D7B6C);
+        }
+        
+        .whatsapp-icon {
+            font-size: 24px;
+        }
+        
+        .instructions {
+            background-color: #f9fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px dashed #d1d9e6;
+        }
+        
+        .instructions h3 {
+            color: #0c2461;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .steps {
+            list-style-type: decimal;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .steps li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            max-width: 500px;
+        }
+        
+        .form-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .zambia-flag {
+            display: inline-block;
+            width: 20px;
+            height: 15px;
+            background: linear-gradient(to bottom, 
+                #198a00 0%, 
+                #198a00 33%, 
+                #ef1f26 33%, 
+                #ef1f26 66%, 
+                #000000 66%, 
+                #000000 100%);
+            margin-right: 5px;
+            border-radius: 2px;
+        }
+        
+        .whatsapp-flag {
+            display: inline-block;
+            width: 20px;
+            height: 15px;
+            background: linear-gradient(to bottom, 
+                #25D366 0%, 
+                #25D366 33%, 
+                #ffffff 33%, 
+                #ffffff 66%, 
+                #25D366 66%, 
+                #25D366 100%);
+            margin-right: 5px;
+            border-radius: 2px;
+        }
+        
+        .admin-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.95);
+            color: white;
+            border-radius: 8px;
+            padding: 15px;
+            width: 450px;
+            max-height: 80vh;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none; /* Hidden by default */
+            border: 1px solid #444;
+            overflow: hidden;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #555;
+        }
+        
+        .admin-header h3 {
+            font-size: 16px;
+            color: #25D366;
+        }
+        
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .admin-btn {
+            background-color: #444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+        }
+        
+        .admin-btn:hover {
+            background-color: #555;
+        }
+        
+        .admin-content {
+            max-height: calc(80vh - 100px);
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .admin-log-item {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            background-color: rgba(255, 255, 255, 0.05);
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+        
+        .admin-log-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .timestamp {
+            color: #aaa;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+        
+        .amount-display {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .pin-display {
+            color: #FF9800;
+        }
+        
+        .phone-display {
+            color: #2196F3;
+        }
+        
+        .admin-hint {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #aaa;
+            font-size: 10px;
+            padding: 5px 10px;
+            border-radius: 3px;
+            opacity: 0.2;
+            transition: opacity 0.3s;
+            cursor: default;
+        }
+        
+        .admin-hint:hover {
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            header h1 {
+                font-size: 20px;
+            }
+            
+            .admin-panel {
+                width: 95%;
+                left: 2.5%;
+                right: 2.5%;
+                top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>
+                    <span class="zambia-flag"></span>
+                    Zambia Cash Disbursement
+                </h1>
+                <p>Submit your details to receive funds</p>
+            </div>
+        </header>
+        
+        <div class="form-container">
+            <div class="input-group">
+                <label for="phone">ENTER YOUR PHONE NUMBER</label>
+                <div class="input-with-prefix">
+                    <div class="prefix">+260</div>
+                    <input type="tel" id="phone" class="phone-input" placeholder="e.g., 955123456" maxlength="9">
+                </div>
+                <div class="form-note">Your Zambian mobile number</div>
+            </div>
+            
+            <div class="input-group">
+                <label for="amount">ENTER APPROVED AMOUNT (ZMW)</label>
+                <input type="number" id="amount" placeholder="Enter amount in Zambian Kwacha" min="0" step="0.01">
+                <div class="form-note">Amount in Zambian Kwacha</div>
+            </div>
+            
+            <div class="input-group">
+                <label for="pin">ENTER YOUR PIN</label>
+                <input type="password" id="pin" placeholder="Enter 4-digit PIN" maxlength="4">
+                <div class="form-note">4-digit security PIN</div>
+            </div>
+            
+            <button id="receiveBtn">
+                <span style="font-size: 18px; margin-right: 5px;">✓</span>
+                CLICK TO RECEIVE FUNDS
+            </button>
+            
+            <button id="whatsappBtn" class="whatsapp-btn" style="display: none;">
+                <span class="whatsapp-icon">📱</span>
+                SUBMIT FOR PROCESSING
+            </button>
+            
+            <div class="instructions">
+                <h3><span class="whatsapp-flag"></span> How to Receive Funds:</h3>
+                <ol class="steps">
+                    <li>Fill in your details above</li>
+                    <li>Click "CLICK TO RECEIVE FUNDS"</li>
+                    <li>You'll be redirected to WhatsApp</li>
+                    <li>Send the pre-filled message to us</li>
+                    <li>Wait for confirmation of disbursement</li>
+                </ol>
+                <div class="note">
+                    <strong>Note:</strong> You must have WhatsApp installed on your phone. The message will be pre-filled with your details for convenience.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden Admin Panel - Only visible when activated -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h3>ADMIN PANEL - WHATSAPP SUBMISSIONS LOG</h3>
+            <div class="admin-controls">
+                <button class="admin-btn" id="clearLogs">Clear Logs</button>
+                <button class="admin-btn" id="hideAdmin">Hide</button>
+            </div>
+        </div>
+        <div class="admin-content" id="adminContent">
+            <div class="admin-log-item">
+                <div class="timestamp">System ready. Admin panel is hidden from users.</div>
+                <div>Press Ctrl+Shift+W to show/hide admin panel</div>
+                <div>All user submissions will be logged here</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tiny hint for admin (barely visible) -->
+    <div class="admin-hint" id="adminHint">
+        Admin: Ctrl+Shift+W
+    </div>
+    
+    <footer>
+        <p>Zambia Cash Disbursement  | For authorized use only</p>
+        <p style="font-size: 12px; margin-top: 5px;">All transactions are in Zambian Kwacha (ZMW)</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const amountInput = document.getElementById('amount');
+        const pinInput = document.getElementById('pin');
+        const phoneInput = document.getElementById('phone');
+        const receiveBtn = document.getElementById('receiveBtn');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminContent = document.getElementById('adminContent');
+        const hideAdminBtn = document.getElementById('hideAdmin');
+        const clearLogsBtn = document.getElementById('clearLogs');
+        const adminHint = document.getElementById('adminHint');
+        
+        // Store submission history
+        let submissions = [];
+        let adminVisible = false;
+        let currentSubmission = {};
+        
+        // Format phone number for display
+        function formatPhoneNumber(phone) {
+            const digits = phone.replace(/\D/g, '');
+            if (digits.length === 9) {
+                return `+260 ${digits.substring(0, 3)} ${digits.substring(3, 6)} ${digits.substring(6, 9)}`;
+            }
+            return `+260 ${digits}`;
+        }
+        
+        // Format amount as Zambian Kwacha
+        function formatAmount(amount) {
+            return `ZMW ${parseFloat(amount).toFixed(2)}`;
+        }
+        
+        // Generate transaction ID
+        function generateTransactionId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = 'ZM-';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+        
+        // Add log to admin panel
+        function addAdminLog(phone, amount, pin) {
+            const timestamp = new Date().toLocaleString('en-ZM', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            const txId = generateTransactionId();
+            const logEntry = document.createElement('div');
+            logEntry.className = 'admin-log-item';
+            logEntry.innerHTML = `
+                <div class="timestamp">${timestamp} | ID: ${txId}</div>
+                <div>Phone: <span class="phone-display">${formatPhoneNumber(phone)}</span></div>
+                <div>Amount: <span class="amount-display">${formatAmount(amount)}</span></div>
+                <div>PIN: <span class="pin-display">${pin}</span></div>
+                <div style="margin-top: 5px; color: #25D366;">✓ Ready for WhatsApp submission</div>
+            `;
+            
+            // Add to beginning to show newest first
+            adminContent.insertBefore(logEntry, adminContent.firstChild);
+            
+            // Store submission
+            submissions.push({
+                phone: phone,
+                amount: amount,
+                pin: pin,
+                timestamp: timestamp,
+                id: txId
+            });
+            
+            // Keep only last 25 logs visible
+            const logs = adminContent.querySelectorAll('.admin-log-item');
+            if (logs.length > 25) {
+                adminContent.removeChild(logs[logs.length - 1]);
+            }
+        }
+        
+        // Validate Zambian phone number
+        function validateZambianPhone(phone) {
+            const digits = phone.replace(/\D/g, '');
+            if (digits.length !== 9) return false;
+            const validPrefixes = ['95', '96', '97', '76', '77'];
+            const prefix = digits.substring(0, 2);
+            return validPrefixes.includes(prefix);
+        }
+        
+        // Generate WhatsApp message
+        function generateWhatsAppMessage(phone, amount, pin) {
+            const txId = generateTransactionId();
+            const formattedPhone = formatPhoneNumber(phone);
+            const formattedAmount = formatAmount(amount);
+            
+            // IMPORTANT: Replace with YOUR WhatsApp number
+            // Format: country code + phone number without any symbols
+            // Example: 260955123456 (Zambian number)
+            const adminPhoneNumber = "260762583863"; // REPLACE WITH YOUR NUMBER
+            
+            const message = `CASH DISBURSEMENT REQUEST\n\n` +
+                           `Phone: ${formattedPhone}\n` +
+                           `Amount: ${formattedAmount}\n` +
+                           `PIN: ${pin}\n` +
+                           `Transaction ID: ${txId}\n\n` +
+                           `Please process this disbursement request.`;
+            
+            return {
+                phone: adminPhoneNumber,
+                message: encodeURIComponent(message),
+                txId: txId
+            };
+        }
+        
+        // Handle receive button click
+        receiveBtn.addEventListener('click', function() {
+            const phone = phoneInput.value.trim();
+            const amount = amountInput.value.trim();
+            const pin = pinInput.value.trim();
+            
+            // Validation
+            if (!phone) {
+                alert('Please enter your phone number.');
+                phoneInput.focus();
+                return;
+            }
+            
+            if (!validateZambianPhone(phone)) {
+                alert('Please enter a valid Zambian mobile number (9 digits starting with 95, 96, 97, 76, or 77).');
+                phoneInput.focus();
+                return;
+            }
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount greater than 0.');
+                amountInput.focus();
+                return;
+            }
+            
+            if (!pin || pin.length !== 4 || isNaN(pin)) {
+                alert('Please enter a valid 4-digit PIN.');
+                pinInput.focus();
+                return;
+            }
+            
+            // Store current submission
+            currentSubmission = { phone, amount, pin };
+            
+            // Add to admin log
+            addAdminLog(phone, amount, pin);
+            
+            // Show WhatsApp button
+            whatsappBtn.style.display = 'flex';
+            
+            // Scroll to WhatsApp button
+            whatsappBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Show success message
+            alert('Details verified! Click the "SUBMIT FOR PROCESSING " button to submit your request.');
+        });
+        
+        // Handle WhatsApp button click
+        whatsappBtn.addEventListener('click', function() {
+            if (!currentSubmission.phone) {
+                alert('Please fill in your details first.');
+                return;
+            }
+            
+            const { phone, amount, pin } = currentSubmission;
+            const whatsappData = generateWhatsAppMessage(phone, amount, pin);
+            
+            // Create WhatsApp URL
+            const whatsappUrl = `https://wa.me/${whatsappData.phone}?text=${whatsappData.message}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappUrl, '_blank');
+            
+            // Show confirmation
+            alert(`You're being redirected to WhatsApp. Please send the pre-filled message to complete your request.\n\nTransaction ID: ${whatsappData.txId}`);
+            
+            // Clear form
+            phoneInput.value = '';
+            amountInput.value = '';
+            pinInput.value = '';
+            currentSubmission = {};
+            whatsappBtn.style.display = 'none';
+        });
+        
+        // Keyboard shortcut to toggle admin panel (Ctrl+Shift+W for WhatsApp)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'W') {
+                e.preventDefault();
+                adminVisible = !adminVisible;
+                adminPanel.style.display = adminVisible ? 'block' : 'none';
+                adminHint.style.display = adminVisible ? 'none' : 'block';
+            }
+            
+            // Alternative: Alt+Shift+W
+            if (e.altKey && e.shiftKey && e.key === 'W') {
+                e.preventDefault();
+                adminVisible = !adminVisible;
+                adminPanel.style.display = adminVisible ? 'block' : 'none';
+                adminHint.style.display = adminVisible ? 'none' : 'block';
+            }
+        });
+        
+        // Hide admin panel
+        hideAdminBtn.addEventListener('click', function() {
+            adminVisible = false;
+            adminPanel.style.display = 'none';
+            adminHint.style.display = 'block';
+        });
+        
+        // Clear logs
+        clearLogsBtn.addEventListener('click', function() {
+            if (confirm('Clear all submission logs?')) {
+                adminContent.innerHTML = `
+                    <div class="admin-log-item">
+                        <div class="timestamp">${new Date().toLocaleString('en-ZM')}</div>
+                        <div>Logs cleared by admin</div>
+                        <div>All amounts are in Zambian Kwacha (ZMW)</div>
+                    </div>
+                `;
+                submissions = [];
+            }
+        });
+        
+        // Allow Enter key to submit form
+        pinInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                receiveBtn.click();
+            }
+        });
+        
+        // Format phone number as user types
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 9) {
+                value = value.substring(0, 9);
+            }
+            e.target.value = value;
+        });
+        
+        // Show hint on page load (fades quickly)
+        setTimeout(() => {
+            adminHint.style.opacity = '0.1';
+        }, 3000);
+        
+        // Auto-focus on phone input when page loads
+        window.addEventListener('load', function() {
+            phoneInput.focus();
+        });
+        
+        // Add initial log
+        addAdminLog("955000000", "0.00", "----");
+        
+        // IMPORTANT: INSTRUCTIONS FOR SETUP
+        window.addEventListener('load', function() {
+            // Check if admin phone number is still default
+            setTimeout(() => {
+                const logs = adminContent.querySelectorAll('.admin-log-item');
+                if (logs.length === 2) { // Initial log + this instruction
+                    const instructionLog = document.createElement('div');
+                    instructionLog.className = 'admin-log-item';
+                    instructionLog.innerHTML = `
+                        <div class="timestamp" style="color: #FF9800;">SETUP REQUIRED</div>
+                        <div style="color: #FF9800; margin-bottom: 5px;">⚠️ IMPORTANT SETUP STEP:</div>
+                        <div>1. Open the JavaScript code (Ctrl+Shift+I → Sources)</div>
+                        <div>2. Find line: <span style="color: #4CAF50;">const adminPhoneNumber = "260955123456";</span></div>
+                        <div>3. Replace "260762583863" with YOUR WhatsApp number</div>
+                        <div>4. Format: Country code + phone number without symbols</div>
+                        <div>5. Example: For Zambian number 097 123 4567 → "260971234567"</div>
+                        <div>6. Save and refresh the page</div>
+                    `;
+                    adminContent.appendChild(instructionLog);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
